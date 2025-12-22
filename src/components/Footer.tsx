@@ -17,16 +17,28 @@ const Footer = () => {
               Building excellence since 2019. We transform visions into reality with quality construction solutions.
             </p>
             <div className="flex gap-4">
-              <a href="#" className="w-10 h-10 bg-primary-foreground/10 rounded-lg flex items-center justify-center hover:bg-amber hover:text-slate-dark transition-all">
+              <a
+                href="#"
+                className="w-10 h-10 bg-primary-foreground/10 rounded-lg flex items-center justify-center hover:bg-amber hover:text-slate-dark transition-all"
+              >
                 <Facebook className="w-5 h-5" />
               </a>
-              <a href="#" className="w-10 h-10 bg-primary-foreground/10 rounded-lg flex items-center justify-center hover:bg-amber hover:text-slate-dark transition-all">
+              <a
+                href="#"
+                className="w-10 h-10 bg-primary-foreground/10 rounded-lg flex items-center justify-center hover:bg-amber hover:text-slate-dark transition-all"
+              >
                 <Twitter className="w-5 h-5" />
               </a>
-              <a href="#" className="w-10 h-10 bg-primary-foreground/10 rounded-lg flex items-center justify-center hover:bg-amber hover:text-slate-dark transition-all">
+              <a
+                href="#"
+                className="w-10 h-10 bg-primary-foreground/10 rounded-lg flex items-center justify-center hover:bg-amber hover:text-slate-dark transition-all"
+              >
                 <Linkedin className="w-5 h-5" />
               </a>
-              <a href="#" className="w-10 h-10 bg-primary-foreground/10 rounded-lg flex items-center justify-center hover:bg-amber hover:text-slate-dark transition-all">
+              <a
+                href="#"
+                className="w-10 h-10 bg-primary-foreground/10 rounded-lg flex items-center justify-center hover:bg-amber hover:text-slate-dark transition-all"
+              >
                 <Instagram className="w-5 h-5" />
               </a>
             </div>
@@ -36,11 +48,31 @@ const Footer = () => {
           <div>
             <h4 className="font-display text-lg text-primary-foreground mb-6">QUICK LINKS</h4>
             <ul className="space-y-3">
-              <li><a href="#home" className="text-primary-foreground/60 hover:text-amber transition-colors">Home</a></li>
-              <li><a href="#services" className="text-primary-foreground/60 hover:text-amber transition-colors">Services</a></li>
-              <li><a href="#projects" className="text-primary-foreground/60 hover:text-amber transition-colors">Projects</a></li>
-              <li><a href="#about" className="text-primary-foreground/60 hover:text-amber transition-colors">About Us</a></li>
-              <li><a href="#contact" className="text-primary-foreground/60 hover:text-amber transition-colors">Contact</a></li>
+              <li>
+                <a href="#home" className="text-primary-foreground/60 hover:text-amber transition-colors">
+                  Home
+                </a>
+              </li>
+              <li>
+                <a href="#services" className="text-primary-foreground/60 hover:text-amber transition-colors">
+                  Services
+                </a>
+              </li>
+              <li>
+                <a href="#projects" className="text-primary-foreground/60 hover:text-amber transition-colors">
+                  Projects
+                </a>
+              </li>
+              <li>
+                <a href="#about" className="text-primary-foreground/60 hover:text-amber transition-colors">
+                  About Us
+                </a>
+              </li>
+              <li>
+                <a href="#contact" className="text-primary-foreground/60 hover:text-amber transition-colors">
+                  Contact
+                </a>
+              </li>
             </ul>
           </div>
 
@@ -48,30 +80,53 @@ const Footer = () => {
           <div>
             <h4 className="font-display text-lg text-primary-foreground mb-6">SERVICES</h4>
             <ul className="space-y-3">
-              <li><a href="#services" className="text-primary-foreground/60 hover:text-amber transition-colors">Commercial Construction</a></li>
-              <li><a href="#services" className="text-primary-foreground/60 hover:text-amber transition-colors">Residential Projects</a></li>
-              <li><a href="#services" className="text-primary-foreground/60 hover:text-amber transition-colors">Industrial Facilities</a></li>
-              <li><a href="#services" className="text-primary-foreground/60 hover:text-amber transition-colors">Infrastructure</a></li>
-              <li><a href="#services" className="text-primary-foreground/60 hover:text-amber transition-colors">Renovation</a></li>
+              <li>
+                <a href="#services" className="text-primary-foreground/60 hover:text-amber transition-colors">
+                  Commercial Construction
+                </a>
+              </li>
+              <li>
+                <a href="#services" className="text-primary-foreground/60 hover:text-amber transition-colors">
+                  Residential Projects
+                </a>
+              </li>
+              <li>
+                <a href="#services" className="text-primary-foreground/60 hover:text-amber transition-colors">
+                  Industrial Facilities
+                </a>
+              </li>
+              <li>
+                <a href="#services" className="text-primary-foreground/60 hover:text-amber transition-colors">
+                  Infrastructure
+                </a>
+              </li>
+              <li>
+                <a href="#services" className="text-primary-foreground/60 hover:text-amber transition-colors">
+                  Renovation
+                </a>
+              </li>
             </ul>
           </div>
-
-      
+        </div>
 
         {/* Bottom Bar */}
         <div className="pt-8 border-t border-primary-foreground/10 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-primary-foreground/50 text-sm">
-            © 2024 B P Infrastructure. All rights reserved.
-          </p>
+          <p className="text-primary-foreground/50 text-sm">© 2024 B P Infrastructure. All rights reserved.</p>
           <div className="flex gap-6 text-sm">
-            <a href="#" className="text-primary-foreground/50 hover:text-amber transition-colors">Privacy Policy</a>
-            <a href="#" className="text-primary-foreground/50 hover:text-amber transition-colors">Terms of Service</a>
-            <a href="#" className="text-primary-foreground/50 hover:text-amber transition-colors">Sitemap</a>
+            <a href="#" className="text-primary-foreground/50 hover:text-amber transition-colors">
+              Privacy Policy
+            </a>
+            <a href="#" className="text-primary-foreground/50 hover:text-amber transition-colors">
+              Terms of Service
+            </a>
+            <a href="#" className="text-primary-foreground/50 hover:text-amber transition-colors">
+              Sitemap
+            </a>
           </div>
         </div>
       </div>
     </footer>
-  
+  );
 };
 
 export default Footer;
