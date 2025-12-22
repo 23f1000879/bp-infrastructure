@@ -6,7 +6,7 @@ const features = [
   "Advanced Safety Protocols & OSHA Compliance",
   "Sustainable & Green Building Practices",
   "State-of-the-Art Equipment & Technology",
-  "Experienced Team of 500+ Professionals",
+  "Experienced Team of 10+ Professionals",
   "On-Time & On-Budget Project Delivery",
 ];
 
@@ -19,13 +19,14 @@ const AboutSection = () => {
           <div>
             <span className="text-amber font-medium uppercase tracking-widest text-sm">About Us</span>
             <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl text-foreground mt-4 mb-6">
-              WHY CHOOSE<br />
+              WHY CHOOSE
+              <br />
               <span className="text-gradient">B P INFRASTRUCTURE</span>
             </h2>
             <p className="text-muted-foreground text-lg mb-8 leading-relaxed">
-              For nearly three decades, B P Infrastructure has been at the forefront of construction 
-              excellence. We combine traditional craftsmanship with cutting-edge technology to deliver 
-              projects that stand the test of time.
+              For nearly Seven Years, B P Infrastructure has been at the forefront of construction excellence. We
+              combine traditional craftsmanship with cutting-edge technology to deliver projects that stand the test of
+              time.
             </p>
 
             {/* Features List */}
@@ -46,19 +47,19 @@ const AboutSection = () => {
           {/* Right - Stats Cards */}
           <div className="grid grid-cols-2 gap-4">
             <div className="bg-slate-dark p-8 rounded-lg text-center">
-              <span className="font-display text-5xl lg:text-6xl text-amber">29+</span>
+              <span className="font-display text-5xl lg:text-6xl text-amber">6+</span>
               <p className="text-primary-foreground/70 mt-2">Years in Industry</p>
             </div>
             <div className="bg-slate-dark p-8 rounded-lg text-center">
-              <span className="font-display text-5xl lg:text-6xl text-amber">250+</span>
+              <span className="font-display text-5xl lg:text-6xl text-amber">50+</span>
               <p className="text-primary-foreground/70 mt-2">Projects Delivered</p>
             </div>
             <div className="bg-slate-dark p-8 rounded-lg text-center">
-              <span className="font-display text-5xl lg:text-6xl text-amber">98%</span>
+              <span className="font-display text-5xl lg:text-6xl text-amber">95%</span>
               <p className="text-primary-foreground/70 mt-2">Client Satisfaction</p>
             </div>
             <div className="bg-slate-dark p-8 rounded-lg text-center">
-              <span className="font-display text-5xl lg:text-6xl text-amber">$2B+</span>
+              <span className="font-display text-5xl lg:text-6xl text-amber">₹1Cr+</span>
               <p className="text-primary-foreground/70 mt-2">Total Project Value</p>
             </div>
           </div>
