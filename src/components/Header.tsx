@@ -23,9 +23,7 @@ const Header = () => {
               <span className="font-display text-xl text-slate-dark font-bold">BP</span>
             </div>
             <div className="hidden sm:block">
-              <span className="font-display text-2xl text-primary-foreground tracking-wide">
-                B P INFRASTRUCTURE
-              </span>
+              <span className="font-display text-2xl text-primary-foreground tracking-wide">B P INFRASTRUCTURE</span>
             </div>
           </a>
 
@@ -46,7 +44,7 @@ const Header = () => {
           <div className="hidden lg:flex items-center gap-4">
             <a href="tel:+1234567890" className="flex items-center gap-2 text-amber">
               <Phone className="w-4 h-4" />
-              <span className="font-medium">+1 (234) 567-890</span>
+              <span className="font-medium">+91 7014941599</span>
             </a>
             <Button variant="hero" size="lg">
               Get a Quote
@@ -54,10 +52,7 @@ const Header = () => {
           </div>
 
           {/* Mobile Menu Button */}
-          <button
-            className="lg:hidden text-primary-foreground p-2"
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-          >
+          <button className="lg:hidden text-primary-foreground p-2" onClick={() => setIsMenuOpen(!isMenuOpen)}>
             {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
