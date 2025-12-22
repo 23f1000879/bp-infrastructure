@@ -14,7 +14,7 @@ const Footer = () => {
               <span className="font-display text-xl text-primary-foreground">B P INFRASTRUCTURE</span>
             </div>
             <p className="text-primary-foreground/60 mb-6 leading-relaxed">
-              Building excellence since 1995. We transform visions into reality with quality construction solutions.
+              Building excellence since 2019. We transform visions into reality with quality construction solutions.
             </p>
             <div className="flex gap-4">
               <a href="#" className="w-10 h-10 bg-primary-foreground/10 rounded-lg flex items-center justify-center hover:bg-amber hover:text-slate-dark transition-all">
@@ -56,22 +56,7 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Newsletter */}
-          <div>
-            <h4 className="font-display text-lg text-primary-foreground mb-6">NEWSLETTER</h4>
-            <p className="text-primary-foreground/60 mb-4">Subscribe for industry updates and company news.</p>
-            <form className="flex flex-col gap-3">
-              <input
-                type="email"
-                placeholder="Your email address"
-                className="px-4 py-3 bg-primary-foreground/10 border border-primary-foreground/20 rounded-lg text-primary-foreground placeholder:text-primary-foreground/40 focus:outline-none focus:border-amber transition-colors"
-              />
-              <button className="px-4 py-3 bg-accent-gradient text-slate-dark font-semibold rounded-lg hover:shadow-glow transition-all">
-                Subscribe
-              </button>
-            </form>
-          </div>
-        </div>
+      
 
         {/* Bottom Bar */}
         <div className="pt-8 border-t border-primary-foreground/10 flex flex-col md:flex-row justify-between items-center gap-4">

@@ -10,7 +10,8 @@ const ContactSection = () => {
           <div>
             <span className="text-amber font-medium uppercase tracking-widest text-sm">Get In Touch</span>
             <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl text-primary-foreground mt-4 mb-6">
-              LET'S BUILD<br />
+              LET'S BUILD
+              <br />
               TOGETHER
             </h2>
             <p className="text-primary-foreground/70 text-lg mb-8 max-w-md">
@@ -25,8 +26,9 @@ const ContactSection = () => {
                 </div>
                 <div>
                   <h4 className="text-primary-foreground font-medium mb-1">Call Us</h4>
-                  <p className="text-primary-foreground/60">+1 (234) 567-890</p>
-                  <p className="text-primary-foreground/60">+1 (234) 567-891</p>
+                  <p className="text-primary-foreground/60">+91 7014941599</p>
+                  <h4 className="text-primary-foreground font-medium mb-1">Whatsapp Us</h4>
+                  <p className="text-primary-foreground/60">+91 9414195422</p>
                 </div>
               </div>
 
@@ -36,8 +38,7 @@ const ContactSection = () => {
                 </div>
                 <div>
                   <h4 className="text-primary-foreground font-medium mb-1">Email Us</h4>
-                  <p className="text-primary-foreground/60">info@bpinfrastructure.com</p>
-                  <p className="text-primary-foreground/60">projects@bpinfrastructure.com</p>
+                  <p className="text-primary-foreground/60">rameshwarlal5422@gmail.com</p>
                 </div>
               </div>
 
@@ -47,8 +48,8 @@ const ContactSection = () => {
                 </div>
                 <div>
                   <h4 className="text-primary-foreground font-medium mb-1">Visit Us</h4>
-                  <p className="text-primary-foreground/60">123 Construction Avenue</p>
-                  <p className="text-primary-foreground/60">Metro City, MC 12345</p>
+                  <p className="text-primary-foreground/60">Near thakurji ka mandir, Village Desalsar Bhatiyan</p>
+                  <p className="text-primary-foreground/60">Nokha, Bikaner, Rajasthan 334803</p>
                 </div>
               </div>
 
@@ -74,7 +75,7 @@ const ContactSection = () => {
                   <label className="text-foreground text-sm font-medium mb-2 block">Full Name</label>
                   <input
                     type="text"
-                    placeholder="John Doe"
+                    placeholder="Your Name"
                     className="w-full px-4 py-3 bg-background border border-border rounded-lg focus:outline-none focus:border-amber transition-colors"
                   />
                 </div>
@@ -82,7 +83,7 @@ const ContactSection = () => {
                   <label className="text-foreground text-sm font-medium mb-2 block">Phone Number</label>
                   <input
                     type="tel"
-                    placeholder="+1 (234) 567-890"
+                    placeholder="+91 9876543210"
                     className="w-full px-4 py-3 bg-background border border-border rounded-lg focus:outline-none focus:border-amber transition-colors"
                   />
                 </div>
@@ -91,7 +92,7 @@ const ContactSection = () => {
                 <label className="text-foreground text-sm font-medium mb-2 block">Email Address</label>
                 <input
                   type="email"
-                  placeholder="john@example.com"
+                  placeholder="name@example.com"
                   className="w-full px-4 py-3 bg-background border border-border rounded-lg focus:outline-none focus:border-amber transition-colors"
                 />
               </div>

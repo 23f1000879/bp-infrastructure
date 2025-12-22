@@ -38,10 +38,6 @@ const AboutSection = () => {
                 </div>
               ))}
             </div>
-
-            <Button variant="hero" size="lg">
-              Learn More About Us
-            </Button>
           </div>
 
           {/* Right - Stats Cards */}
@@ -59,7 +55,7 @@ const AboutSection = () => {
               <p className="text-primary-foreground/70 mt-2">Client Satisfaction</p>
             </div>
             <div className="bg-slate-dark p-8 rounded-lg text-center">
-              <span className="font-display text-5xl lg:text-6xl text-amber">₹1Cr+</span>
+              <span className="font-display text-5xl lg:text-6xl text-amber">₹3Cr+</span>
               <p className="text-primary-foreground/70 mt-2">Total Project Value</p>
             </div>
           </div>
