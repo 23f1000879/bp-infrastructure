@@ -1,35 +1,30 @@
-import { Building2, Home, Factory, Truck, HardHat, Wrench } from "lucide-react";
+import { Droplets, Route, HardHat, Building2, Wrench } from "lucide-react";
 
 const services = [
   {
-    icon: Building2,
-    title: "Commercial Construction",
-    description: "From office buildings to retail complexes, we deliver commercial spaces that inspire productivity and success.",
+    icon: Droplets,
+    title: "Water Reservoir Construction",
+    description: "Specialized in constructing water reservoirs, tanks, and water management infrastructure for government projects.",
   },
   {
-    icon: Home,
-    title: "Residential Projects",
-    description: "Building dream homes with precision craftsmanship and attention to every detail that matters to you.",
-  },
-  {
-    icon: Factory,
-    title: "Industrial Facilities",
-    description: "Specialized industrial construction including warehouses, manufacturing plants, and logistics centers.",
-  },
-  {
-    icon: Truck,
-    title: "Infrastructure Development",
-    description: "Roads, bridges, and essential infrastructure projects that connect communities and drive growth.",
+    icon: Route,
+    title: "Road Construction",
+    description: "Building durable roads and highways that connect communities, meeting all government specifications and standards.",
   },
   {
     icon: HardHat,
     title: "Project Management",
-    description: "End-to-end project oversight ensuring timelines, budgets, and quality standards are always met.",
+    description: "End-to-end project oversight ensuring timelines, budgets, and government quality standards are always met.",
+  },
+  {
+    icon: Building2,
+    title: "Infrastructure Development",
+    description: "Comprehensive infrastructure projects including bridges, drainage systems, and public utilities development.",
   },
   {
     icon: Wrench,
     title: "Renovation & Restoration",
-    description: "Breathing new life into existing structures with expert renovation and restoration services.",
+    description: "Expert renovation and restoration of government buildings, heritage structures, and public facilities.",
   },
 ];
 
