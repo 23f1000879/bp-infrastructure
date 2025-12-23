@@ -24,7 +24,7 @@ const HeroSection = () => {
             style={{ animationDelay: "0.1s" }}
           >
             <Shield className="w-4 h-4 text-amber" />
-            <span className="text-amber text-sm font-medium">Trusted Since 1995</span>
+            <span className="text-amber text-sm font-medium">Trusted Since 2019</span>
           </div>
 
           {/* Headline */}
@@ -65,7 +65,7 @@ const HeroSection = () => {
             <div>
               <div className="flex items-center gap-2 mb-2">
                 <Award className="w-5 h-5 text-amber" />
-                <span className="font-display text-3xl sm:text-4xl text-primary-foreground">50+</span>
+                <span className="font-display text-3xl sm:text-4xl text-primary-foreground">30+</span>
               </div>
               <p className="text-primary-foreground/60 text-sm">Projects Completed</p>
             </div>
