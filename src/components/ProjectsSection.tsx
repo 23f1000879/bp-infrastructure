@@ -22,8 +22,8 @@ const projects = [
   },
   {
     image: projectWater3,
-    title: "Water Storage Facility",
-    category: "Water Infrastructure",
+    title: "Rural Road Construction",
+    category: "Road Construction",
     location: "Rajasthan",
   },
   {
@@ -34,14 +34,14 @@ const projects = [
   },
   {
     image: projectRoad1,
-    title: "Rural Road Construction",
-    category: "Road Construction",
+    title: "Reservoir Development",
+    category: "Water Infrastructure",
     location: "Bikaner District",
   },
   {
     image: projectRoad2,
-    title: "Highway Development",
-    category: "Road Construction",
+    title: "Reservoir Development",
+    category: "Water Infrastructure",
     location: "Rajasthan",
   },
   {
@@ -52,12 +52,7 @@ const projects = [
   },
 ];
 
-const clients = [
-  "PWD Bikaner",
-  "WDSC Bikaner", 
-  "WDSC Chittorgarh",
-  "DCF Forest Bikaner",
-];
+const clients = ["PWD Bikaner", "WDSC Bikaner", "WDSC Chittorgarh", "DCF Forest Bikaner"];
 
 const ProjectsSection = () => {
   return (
@@ -67,9 +62,7 @@ const ProjectsSection = () => {
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between mb-16">
           <div>
             <span className="text-amber font-medium uppercase tracking-widest text-sm">Portfolio</span>
-            <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl text-primary-foreground mt-4">
-              OUR PROJECTS
-            </h2>
+            <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl text-primary-foreground mt-4">OUR PROJECTS</h2>
           </div>
           <p className="text-primary-foreground/60 max-w-md mt-4 lg:mt-0">
             Explore our portfolio of landmark projects that showcase our commitment to quality and innovation.
@@ -99,9 +92,7 @@ const ProjectsSection = () => {
               {/* Content */}
               <div className="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
                 <span className="text-xs font-medium text-amber uppercase tracking-wider">{project.category}</span>
-                <h3 className="font-display text-lg text-primary-foreground mt-1">
-                  {project.title}
-                </h3>
+                <h3 className="font-display text-lg text-primary-foreground mt-1">{project.title}</h3>
                 <span className="text-primary-foreground/60 text-xs">{project.location}</span>
               </div>
 
@@ -117,9 +108,7 @@ const ProjectsSection = () => {
         <div className="mt-20">
           <div className="text-center mb-10">
             <span className="text-amber font-medium uppercase tracking-widest text-sm">Trusted By</span>
-            <h3 className="font-display text-3xl sm:text-4xl text-primary-foreground mt-4">
-              OUR ESTEEMED CLIENTS
-            </h3>
+            <h3 className="font-display text-3xl sm:text-4xl text-primary-foreground mt-4">OUR ESTEEMED CLIENTS</h3>
           </div>
           <div className="flex flex-wrap justify-center items-center gap-6 lg:gap-10">
             {clients.map((client) => (
