@@ -1,35 +1,41 @@
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Shield, Award, Users } from "lucide-react";
-import heroImage from "@/assets/hero-construction.jpg";
+import { ArrowRight, Shield, Award, Users, FileCheck } from "lucide-react";
+import heroImage from "@/assets/hero-construction.webp";
+import { siteConfig } from "@/config/site";
+import { Link } from "react-router-dom";
 
 const HeroSection = () => {
   return (
-    <section id="home" className="relative min-h-screen flex items-center">
-      {/* Background Image */}
-      <div className="absolute inset-0">
+    <section id="home" className="relative min-h-[90vh] lg:min-h-screen flex items-center pt-20">
+      {/* Background Image with Overlay */}
+      <div className="absolute inset-0 z-0">
         <img
           src={heroImage}
-          alt="Construction site at sunset with crane and steel framework"
+          alt="BP Infrastructure heavy civil construction and engineering site"
           className="w-full h-full object-cover"
+          loading="eager"
+          {...{ fetchpriority: "high" }}
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-slate-dark via-slate-dark/90 to-slate-dark/60" />
+        <div className="absolute inset-0 bg-gradient-to-r from-slate-dark via-slate-dark/95 to-slate-dark/75" />
       </div>
 
-      {/* Content */}
-      <div className="relative container mx-auto px-4 lg:px-8 pt-20">
+      {/* Content Container */}
+      <div className="relative z-10 container mx-auto px-4 lg:px-8 py-16 lg:py-24">
         <div className="max-w-3xl">
-          {/* Badge */}
+          {/* Institutional Accreditation Badge */}
           <div
-            className="inline-flex items-center gap-2 px-4 py-2 bg-amber/10 border border-amber/30 rounded-full mb-6 animate-fade-up"
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-amber/10 border border-amber/30 rounded-md mb-6 animate-fade-up"
             style={{ animationDelay: "0.1s" }}
           >
             <Shield className="w-4 h-4 text-amber" />
-            <span className="text-amber text-sm font-medium">Trusted Since 2019</span>
+            <span className="text-amber text-xs sm:text-sm font-semibold tracking-wide uppercase">
+              ISO 9001:2015 Certified • Established 2019
+            </span>
           </div>
 
-          {/* Headline */}
+          {/* Core Headline */}
           <h1
-            className="font-display text-5xl sm:text-6xl lg:text-7xl xl:text-8xl text-primary-foreground leading-[0.95] mb-6 animate-fade-up"
+            className="font-display text-4xl sm:text-6xl lg:text-7xl xl:text-8xl text-foreground leading-[0.95] mb-6 animate-fade-up uppercase tracking-tight"
             style={{ animationDelay: "0.2s" }}
           >
             BUILDING THE <span className="text-gradient">FUTURE</span>
@@ -37,51 +43,61 @@ const HeroSection = () => {
             WITH EXCELLENCE
           </h1>
 
-          {/* Subheadline */}
+          {/* Verified Supporting Statement */}
           <p
-            className="text-lg sm:text-xl text-primary-foreground/70 max-w-xl mb-8 animate-fade-up"
+            className="text-base sm:text-lg lg:text-xl text-foreground/80 max-w-2xl mb-8 leading-relaxed animate-fade-up font-normal"
             style={{ animationDelay: "0.3s" }}
           >
-            B P Infrastructure delivers world-class construction solutions for Government and industrial projects with
-            uncompromising quality and safety.
+            {siteConfig.description}
           </p>
 
-          {/* CTA Buttons */}
-          <div className="flex flex-wrap gap-4 mb-12 animate-fade-up" style={{ animationDelay: "0.4s" }}>
-            <Button variant="hero" size="xl">
-              Start Your Project
-              <ArrowRight className="w-5 h-5" />
+          {/* Institutional CTAs */}
+          <div className="flex flex-wrap items-center gap-4 mb-12 animate-fade-up" style={{ animationDelay: "0.4s" }}>
+            <Button asChild variant="hero" size="xl" className="px-8 font-semibold tracking-wider uppercase">
+              <Link to="/projects">
+                View Our Projects
+                <ArrowRight className="w-5 h-5 ml-1" />
+              </Link>
             </Button>
-            <Button variant="heroOutline" size="xl">
-              View Our Work
+            <Button asChild variant="heroOutline" size="xl" className="px-8 font-semibold tracking-wider uppercase">
+              <Link to="/capabilities">
+                Explore Capabilities
+              </Link>
             </Button>
           </div>
 
-          {/* Stats */}
+          {/* Verified Metrics Grid */}
           <div
-            className="grid grid-cols-3 gap-8 pt-8 border-t border-primary-foreground/10 animate-fade-up"
+            className="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-8 border-t border-border/40 animate-fade-up"
             style={{ animationDelay: "0.5s" }}
           >
             <div>
-              <div className="flex items-center gap-2 mb-2">
-                <Award className="w-5 h-5 text-amber" />
-                <span className="font-display text-3xl sm:text-4xl text-primary-foreground">30+</span>
+              <div className="flex items-center gap-2 mb-1">
+                <Award className="w-4 h-4 text-amber" />
+                <span className="font-display text-3xl sm:text-4xl text-foreground font-bold">30+</span>
               </div>
-              <p className="text-primary-foreground/60 text-sm">Projects Completed</p>
+              <p className="text-muted-foreground text-xs font-medium uppercase tracking-wider">Projects Completed</p>
             </div>
             <div>
-              <div className="flex items-center gap-2 mb-2">
-                <Users className="w-5 h-5 text-amber" />
-                <span className="font-display text-3xl sm:text-4xl text-primary-foreground">10+</span>
+              <div className="flex items-center gap-2 mb-1">
+                <Users className="w-4 h-4 text-amber" />
+                <span className="font-display text-3xl sm:text-4xl text-foreground font-bold">10+</span>
               </div>
-              <p className="text-primary-foreground/60 text-sm">Expert Team Members</p>
+              <p className="text-muted-foreground text-xs font-medium uppercase tracking-wider">Team Members</p>
             </div>
             <div>
-              <div className="flex items-center gap-2 mb-2">
-                <Shield className="w-5 h-5 text-amber" />
-                <span className="font-display text-3xl sm:text-4xl text-primary-foreground">6+</span>
+              <div className="flex items-center gap-2 mb-1">
+                <Shield className="w-4 h-4 text-amber" />
+                <span className="font-display text-3xl sm:text-4xl text-foreground font-bold">6+</span>
               </div>
-              <p className="text-primary-foreground/60 text-sm">Years of Excellence</p>
+              <p className="text-muted-foreground text-xs font-medium uppercase tracking-wider">Years Experience</p>
+            </div>
+            <div>
+              <div className="flex items-center gap-2 mb-1">
+                <FileCheck className="w-4 h-4 text-amber" />
+                <span className="font-display text-3xl sm:text-4xl text-foreground font-bold">₹3Cr+</span>
+              </div>
+              <p className="text-muted-foreground text-xs font-medium uppercase tracking-wider">Total Project Value</p>
             </div>
           </div>
         </div>

@@ -1,131 +1,114 @@
-import { ArrowUpRight } from "lucide-react";
-import projectWater1 from "@/assets/project-water-1.png";
-import projectWater2 from "@/assets/project-water-2.png";
-import projectWater3 from "@/assets/project-water-3.png";
-import projectWater4 from "@/assets/project-water-4.png";
-import projectRoad1 from "@/assets/project-road-1.png";
-import projectRoad2 from "@/assets/project-road-2.png";
-import projectRoad3 from "@/assets/project-road-3.png";
-
-const projects = [
-  {
-    image: projectWater1,
-    title: "Water Reservoir Construction",
-    category: "Water Infrastructure",
-    location: "Bikaner District",
-  },
-  {
-    image: projectWater2,
-    title: "Water Reservoir Project",
-    category: "Water Infrastructure",
-    location: "Bikaner District",
-  },
-  {
-    image: projectWater3,
-    title: "Rural Road Construction",
-    category: "Road Construction",
-    location: "Rajasthan",
-  },
-  {
-    image: projectWater4,
-    title: "Reservoir Development",
-    category: "Water Infrastructure",
-    location: "Bikaner Region",
-  },
-  {
-    image: projectRoad1,
-    title: "Reservoir Development",
-    category: "Water Infrastructure",
-    location: "Bikaner District",
-  },
-  {
-    image: projectRoad2,
-    title: "Reservoir Development",
-    category: "Water Infrastructure",
-    location: "Rajasthan",
-  },
-  {
-    image: projectRoad3,
-    title: "Road Infrastructure",
-    category: "Road Construction",
-    location: "Bikaner Region",
-  },
-];
-
-const clients = ["PWD Bikaner", "WDSC Bikaner", "WDSC Chittorgarh", "DCF Forest Bikaner"];
+import { MapPin, Building } from "lucide-react";
+import { projects } from "@/data/projects";
+import { siteConfig } from "@/config/site";
 
 const ProjectsSection = () => {
   return (
-    <section id="projects" className="py-24 bg-slate-dark">
-      <div className="container mx-auto px-4 lg:px-8">
-        {/* Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between mb-16">
-          <div>
-            <span className="text-amber font-medium uppercase tracking-widest text-sm">Portfolio</span>
-            <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl text-primary-foreground mt-4">OUR PROJECTS</h2>
-          </div>
-          <p className="text-primary-foreground/60 max-w-md mt-4 lg:mt-0">
-            Explore our portfolio of landmark projects that showcase our commitment to quality and innovation.
-          </p>
-        </div>
-
-        {/* Projects Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-          {projects.map((project, index) => (
-            <div
-              key={`${project.title}-${index}`}
-              className="group relative overflow-hidden rounded-lg cursor-pointer"
-              style={{ animationDelay: `${index * 0.1}s` }}
-            >
-              {/* Image */}
-              <div className="aspect-square overflow-hidden">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                />
-              </div>
-
-              {/* Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-dark via-slate-dark/50 to-transparent opacity-0 group-hover:opacity-90 transition-opacity duration-300" />
-
-              {/* Content */}
-              <div className="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
-                <span className="text-xs font-medium text-amber uppercase tracking-wider">{project.category}</span>
-                <h3 className="font-display text-lg text-primary-foreground mt-1">{project.title}</h3>
-                <span className="text-primary-foreground/60 text-xs">{project.location}</span>
-              </div>
-
-              {/* Hover Icon */}
-              <div className="absolute top-3 right-3 w-8 h-8 rounded-full bg-amber/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                <ArrowUpRight className="w-4 h-4 text-amber" />
-              </div>
+    <>
+      {/* Dark Navy Projects Section */}
+      <section id="projects" className="py-24 bg-[#111722] border-t border-border/30">
+        <div className="container mx-auto px-4 lg:px-8">
+          {/* Section Header */}
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-16 gap-6 border-b border-border/40 pb-8">
+            <div>
+              <span className="text-amber font-semibold uppercase tracking-widest text-xs sm:text-sm">
+                Portfolio of Work
+              </span>
+              <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl text-white mt-2 tracking-wide">
+                FEATURED PROJECTS
+              </h2>
             </div>
-          ))}
-        </div>
-
-        {/* Clients Section */}
-        <div className="mt-20">
-          <div className="text-center mb-10">
-            <span className="text-amber font-medium uppercase tracking-widest text-sm">Trusted By</span>
-            <h3 className="font-display text-3xl sm:text-4xl text-primary-foreground mt-4">OUR ESTEEMED CLIENTS</h3>
+            <p className="text-slate-400 text-base max-w-md leading-relaxed">
+              Explore our portfolio of civil engineering and infrastructure projects executed across Rajasthan.
+            </p>
           </div>
-          <div className="flex flex-wrap justify-center items-center gap-6 lg:gap-10">
-            {clients.map((client) => (
+
+          {/* Projects Grid — Touch Accessible & Permanent Metadata */}
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            {projects.map((project) => (
               <div
-                key={client}
-                className="px-8 py-4 bg-primary-foreground/5 border border-primary-foreground/10 rounded-lg hover:border-amber/50 hover:bg-primary-foreground/10 transition-all duration-300"
+                key={project.id}
+                className="group bg-[#161D29] rounded-md border border-border/60 overflow-hidden hover:border-amber/60 hover:shadow-card transition-all duration-300 flex flex-col"
               >
-                <span className="text-primary-foreground font-medium whitespace-nowrap">{client}</span>
+                {/* Image Box */}
+                <div className="relative aspect-[4/3] overflow-hidden bg-slate-dark">
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    loading="lazy"
+                  />
+                  <div className="absolute top-3 left-3 bg-[#111722]/95 backdrop-blur-sm px-3 py-1 rounded-sm border border-border/50">
+                    <span className="text-xs font-semibold text-amber uppercase tracking-wider">
+                      {project.category}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Card Metadata — Accessible on All Screens */}
+                <div className="p-6 flex-1 flex flex-col justify-between bg-[#161D29]">
+                  <div>
+                    <h3 className="font-display text-2xl text-white mb-2 group-hover:text-amber transition-colors tracking-wide">
+                      {project.title}
+                    </h3>
+                    {project.description && (
+                      <p className="text-slate-400 text-xs leading-relaxed mb-4 line-clamp-2">
+                        {project.description}
+                      </p>
+                    )}
+                  </div>
+
+                  <div className="pt-4 border-t border-border/40 flex items-center justify-between text-xs text-slate-400 font-medium">
+                    <div className="flex items-center gap-1.5">
+                      <MapPin className="w-3.5 h-3.5 text-amber shrink-0" />
+                      <span>{project.location}</span>
+                    </div>
+                    {project.client && (
+                      <div className="flex items-center gap-1.5 text-slate-300">
+                        <Building className="w-3.5 h-3.5 text-amber shrink-0" />
+                        <span className="font-semibold">{project.client}</span>
+                      </div>
+                    )}
+                  </div>
+                </div>
               </div>
             ))}
-            <div className="px-8 py-4 bg-amber/10 border border-amber/30 rounded-lg">
-              <span className="text-amber font-medium">& Many More</span>
-            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      {/* Architectural White Departments Served Section */}
+      <section className="py-20 bg-[#F7F8FA] border-t border-b border-[#D9DEE5]">
+        <div className="container mx-auto px-4 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <span className="text-amber font-semibold uppercase tracking-widest text-xs sm:text-sm">
+              Public Sector Experience
+            </span>
+            <h3 className="font-display text-3xl sm:text-4xl text-[#111722] mt-2 tracking-wide">
+              DEPARTMENTS & INSTITUTIONS SERVED
+            </h3>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 lg:gap-6">
+            {siteConfig.clients.map((client) => (
+              <div
+                key={client.name}
+                className="p-6 bg-white border border-[#D9DEE5] rounded-md text-center hover:border-amber/80 hover:shadow-sm transition-all flex flex-col items-center justify-center min-h-[110px]"
+              >
+                <span className="font-display text-xl sm:text-2xl text-[#111722] tracking-wide block">
+                  {client.name}
+                </span>
+                {client.fullName && (
+                  <span className="text-[11px] text-[#6B7280] font-medium mt-1 leading-tight">
+                    {client.fullName}
+                  </span>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
   );
 };
 

@@ -1,6 +1,6 @@
 import { Droplets, Route, HardHat, Building2, Wrench } from "lucide-react";
 
-const services = [
+const capabilities = [
   {
     icon: Droplets,
     title: "Water Reservoir Construction",
@@ -30,32 +30,40 @@ const services = [
 
 const ServicesSection = () => {
   return (
-    <section id="services" className="py-24 bg-background">
+    <section id="capabilities" className="py-24 bg-[#F7F8FA] border-t border-b border-[#D9DEE5]">
       <div className="container mx-auto px-4 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <span className="text-amber font-medium uppercase tracking-widest text-sm">What We Do</span>
-          <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl text-foreground mt-4 mb-6">
-            OUR SERVICES
-          </h2>
-          <p className="text-muted-foreground text-lg">
-            Comprehensive construction solutions tailored to meet your unique project requirements with excellence and precision.
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6 border-b border-[#D9DEE5] pb-8">
+          <div>
+            <span className="text-amber font-semibold uppercase tracking-widest text-xs sm:text-sm">
+              Engineering Expertise
+            </span>
+            <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl text-[#111722] mt-2 tracking-wide">
+              CORE CAPABILITIES
+            </h2>
+          </div>
+          <p className="text-[#6B7280] text-base max-w-lg leading-relaxed font-normal">
+            Comprehensive construction solutions tailored to meet project requirements with technical precision and safety.
           </p>
         </div>
 
-        {/* Services Grid */}
+        {/* Capabilities Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {services.map((service, index) => (
+          {capabilities.map((item) => (
             <div
-              key={service.title}
-              className="group p-8 bg-card rounded-lg border border-border hover:border-amber/50 hover:shadow-card transition-all duration-300 cursor-pointer"
-              style={{ animationDelay: `${index * 0.1}s` }}
+              key={item.title}
+              className="group p-8 bg-white rounded-md border border-[#D9DEE5] hover:border-amber/80 hover:shadow-md transition-all duration-300 flex flex-col justify-between"
             >
-              <div className="w-14 h-14 bg-amber/10 rounded-lg flex items-center justify-center mb-6 group-hover:bg-accent-gradient transition-all duration-300">
-                <service.icon className="w-7 h-7 text-amber group-hover:text-slate-dark transition-colors duration-300" />
+              <div>
+                <div className="w-12 h-12 bg-amber/10 border border-amber/30 rounded-md flex items-center justify-center mb-6 group-hover:bg-amber transition-colors duration-300">
+                  <item.icon className="w-6 h-6 text-amber group-hover:text-slate-dark transition-colors duration-300" />
+                </div>
+                <h3 className="font-display text-2xl text-[#111722] mb-3 tracking-wide">{item.title}</h3>
+                <p className="text-[#6B7280] text-sm leading-relaxed">{item.description}</p>
               </div>
-              <h3 className="font-display text-2xl text-foreground mb-3">{service.title}</h3>
-              <p className="text-muted-foreground leading-relaxed">{service.description}</p>
+              <div className="mt-6 pt-4 border-t border-[#E5E7EB] flex items-center text-xs font-semibold text-amber uppercase tracking-wider">
+                <span>Verified Core Field</span>
+              </div>
             </div>
           ))}
         </div>
