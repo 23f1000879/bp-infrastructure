@@ -31,7 +31,7 @@ const Header = () => {
               <span className="font-display text-2xl text-foreground tracking-wider leading-none">
                 B P INFRASTRUCTURE
               </span>
-              <span className="text-[10px] text-muted-foreground font-medium tracking-widest uppercase mt-0.5">
+              <span className="text-xs text-muted-foreground font-medium tracking-widest uppercase mt-0.5">
                 Civil Engineering & Construction
               </span>
             </div>

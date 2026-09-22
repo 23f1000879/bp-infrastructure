@@ -35,7 +35,7 @@ const HeroSection = () => {
 
           {/* Core Headline */}
           <h1
-            className="font-display text-4xl sm:text-6xl lg:text-7xl xl:text-8xl text-foreground leading-[0.95] mb-6 animate-fade-up uppercase tracking-tight"
+            className="font-display text-4xl sm:text-6xl lg:text-7xl xl:text-8xl text-foreground leading-[0.95] mb-6 animate-fade-up tracking-tight"
             style={{ animationDelay: "0.2s" }}
           >
             BUILDING THE <span className="text-gradient">FUTURE</span>
@@ -53,13 +53,13 @@ const HeroSection = () => {
 
           {/* Institutional CTAs */}
           <div className="flex flex-wrap items-center gap-4 mb-12 animate-fade-up" style={{ animationDelay: "0.4s" }}>
-            <Button asChild variant="hero" size="xl" className="px-8 font-semibold tracking-wider uppercase">
+            <Button asChild variant="hero" size="xl" className="px-8 font-semibold tracking-wider">
               <Link to="/projects">
                 View Our Projects
                 <ArrowRight className="w-5 h-5 ml-1" />
               </Link>
             </Button>
-            <Button asChild variant="heroOutline" size="xl" className="px-8 font-semibold tracking-wider uppercase">
+            <Button asChild variant="heroOutline" size="xl" className="px-8 font-semibold tracking-wider">
               <Link to="/capabilities">
                 Explore Capabilities
               </Link>
@@ -76,28 +76,28 @@ const HeroSection = () => {
                 <Award className="w-4 h-4 text-amber" />
                 <span className="font-display text-3xl sm:text-4xl text-foreground font-bold">30+</span>
               </div>
-              <p className="text-muted-foreground text-xs font-medium uppercase tracking-wider">Projects Completed</p>
+              <p className="text-muted-foreground text-xs font-medium tracking-wider">Projects Completed</p>
             </div>
             <div>
               <div className="flex items-center gap-2 mb-1">
                 <Users className="w-4 h-4 text-amber" />
                 <span className="font-display text-3xl sm:text-4xl text-foreground font-bold">10+</span>
               </div>
-              <p className="text-muted-foreground text-xs font-medium uppercase tracking-wider">Team Members</p>
+              <p className="text-muted-foreground text-xs font-medium tracking-wider">Team Members</p>
             </div>
             <div>
               <div className="flex items-center gap-2 mb-1">
                 <Shield className="w-4 h-4 text-amber" />
                 <span className="font-display text-3xl sm:text-4xl text-foreground font-bold">6+</span>
               </div>
-              <p className="text-muted-foreground text-xs font-medium uppercase tracking-wider">Years Experience</p>
+              <p className="text-muted-foreground text-xs font-medium tracking-wider">Years Experience</p>
             </div>
             <div>
               <div className="flex items-center gap-2 mb-1">
                 <FileCheck className="w-4 h-4 text-amber" />
                 <span className="font-display text-3xl sm:text-4xl text-foreground font-bold">₹3Cr+</span>
               </div>
-              <p className="text-muted-foreground text-xs font-medium uppercase tracking-wider">Total Project Value</p>
+              <p className="text-muted-foreground text-xs font-medium tracking-wider">Total Project Value</p>
             </div>
           </div>
         </div>

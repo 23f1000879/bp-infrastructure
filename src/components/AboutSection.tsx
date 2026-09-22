@@ -24,7 +24,7 @@ const AboutSection = () => {
             <div className="p-4 bg-[#161D29] border border-border/60 rounded-md mb-8 flex items-start gap-3 shadow-sm">
               <MapPin className="w-5 h-5 text-amber shrink-0 mt-0.5" />
               <div>
-                <h4 className="text-xs font-semibold text-amber uppercase tracking-wider">Headquarters & Region</h4>
+                <h3 className="text-xs font-semibold text-amber uppercase tracking-wider">Headquarters & Region</h3>
                 <p className="text-white text-sm font-medium mt-0.5">{siteConfig.address.full}</p>
               </div>
             </div>

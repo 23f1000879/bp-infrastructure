@@ -116,7 +116,7 @@ const Footer = () => {
         {/* Bottom Bar */}
         <div className="pt-8 border-t border-border/40 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-muted-foreground">
           <p>© {new Date().getFullYear()} B P Infrastructure. All rights reserved.</p>
-          <p className="text-[11px] font-medium text-muted-foreground/80">
+          <p className="text-xs font-medium text-muted-foreground/80">
             Desalsar Bhatiyan, Nokha, Bikaner, Rajasthan 334803
           </p>
         </div>
