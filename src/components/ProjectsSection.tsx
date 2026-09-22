@@ -64,7 +64,7 @@ const ProjectsSection = () => {
                       <span>{project.location}</span>
                     </div>
                     {project.client && (
-                      <div className="flex items-center gap-1.5 text-slate-300">
+                      <div className="flex items-center gap-1.5 text-slate-400">
                         <Building className="w-3.5 h-3.5 text-amber shrink-0" />
                         <span className="font-semibold">{project.client}</span>
                       </div>
@@ -99,7 +99,7 @@ const ProjectsSection = () => {
                   {client.name}
                 </span>
                 {client.fullName && (
-                  <span className="text-[11px] text-[#6B7280] font-medium mt-1 leading-tight">
+                  <span className="text-xs text-[#6B7280] font-medium mt-1 leading-tight">
                     {client.fullName}
                   </span>
                 )}

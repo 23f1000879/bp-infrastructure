@@ -172,7 +172,7 @@ const Projects = () => {
                     {client.name}
                   </span>
                   {client.fullName && (
-                    <span className="text-[11px] text-[#6B7280] font-medium mt-1 leading-tight">
+                    <span className="text-xs text-[#6B7280] font-medium mt-1 leading-tight">
                       {client.fullName}
                     </span>
                   )}

@@ -56,12 +56,12 @@ const ServicesSection = () => {
             >
               <div>
                 <div className="w-12 h-12 bg-amber/10 border border-amber/30 rounded-md flex items-center justify-center mb-6 group-hover:bg-amber transition-colors duration-300">
-                  <item.icon className="w-6 h-6 text-amber group-hover:text-slate-dark transition-colors duration-300" />
+                  <item.icon className="w-6 h-6 text-amber group-hover:text-[#111722] transition-colors duration-300" />
                 </div>
                 <h3 className="font-display text-2xl text-[#111722] mb-3 tracking-wide">{item.title}</h3>
                 <p className="text-[#6B7280] text-sm leading-relaxed">{item.description}</p>
               </div>
-              <div className="mt-6 pt-4 border-t border-[#E5E7EB] flex items-center text-xs font-semibold text-amber uppercase tracking-wider">
+              <div className="mt-auto pt-6 border-t border-[#E5E7EB] flex items-center text-xs font-semibold text-amber uppercase tracking-wider">
                 <span>Verified Core Field</span>
               </div>
             </div>
