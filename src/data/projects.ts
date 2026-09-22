@@ -53,16 +53,16 @@ export const projects: Project[] = [
   },
   {
     id: "reservoir-development-bikaner-region",
-    title: "Reservoir Development",
+    title: "Reservoir Development — Bikaner Region",
     category: "Water Infrastructure",
     location: "Bikaner Region",
     image: projectWater4,
-    description: "Water resource infrastructure and reservoir development.",
+    description: "Water resource infrastructure and reservoir development in Bikaner Region.",
     featured: true,
   },
   {
     id: "reservoir-development-bikaner-district",
-    title: "Reservoir Development",
+    title: "Reservoir Development — Bikaner District",
     category: "Water Infrastructure",
     location: "Bikaner District",
     image: projectRoad1,
@@ -71,7 +71,7 @@ export const projects: Project[] = [
   },
   {
     id: "reservoir-development-rajasthan",
-    title: "Reservoir Development",
+    title: "Reservoir Development — Rajasthan",
     category: "Water Infrastructure",
     location: "Rajasthan",
     image: projectRoad2,
