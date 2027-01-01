@@ -1,18 +1,11 @@
-import projectWater1 from "@/assets/project-water-1.webp";
-import projectWater2 from "@/assets/project-water-2.webp";
-import projectWater3 from "@/assets/project-water-3.webp";
-import projectWater4 from "@/assets/project-water-4.webp";
-import projectRoad1 from "@/assets/project-road-1.webp";
-import projectRoad2 from "@/assets/project-road-2.webp";
-import projectRoad3 from "@/assets/project-road-3.webp";
-
 export interface Project {
   id: string;
   title: string;
   category: "Water Infrastructure" | "Road Construction";
   location: string;
   client?: string; // Requires human verification for per-project assignment
-  image: string;
+  /** File name in src/assets/responsive, without the width. */
+  photo: string;
   description?: string;
   featured?: boolean;
 }
@@ -29,7 +22,7 @@ export const projects: Project[] = [
     title: "Water Reservoir Construction",
     category: "Water Infrastructure",
     location: "Bikaner District",
-    image: projectWater1,
+    photo: "project-water-1",
     description: "Water management infrastructure and reservoir facility construction.",
     featured: true,
   },
@@ -38,7 +31,7 @@ export const projects: Project[] = [
     title: "Water Reservoir Project",
     category: "Water Infrastructure",
     location: "Bikaner District",
-    image: projectWater2,
+    photo: "project-water-2",
     description: "Water containment and storage reservoir project in Bikaner District.",
     featured: true,
   },
@@ -47,34 +40,34 @@ export const projects: Project[] = [
     title: "Rural Road Construction",
     category: "Road Construction",
     location: "Rajasthan",
-    image: projectWater3,
+    photo: "project-water-3",
     description: "Rural road construction project executed in Rajasthan region.",
     featured: true,
   },
   {
     id: "reservoir-development-bikaner-region",
-    title: "Reservoir Development — Bikaner Region",
+    title: "Reservoir Development, Bikaner Region",
     category: "Water Infrastructure",
     location: "Bikaner Region",
-    image: projectWater4,
+    photo: "project-water-4",
     description: "Water resource infrastructure and reservoir development in Bikaner Region.",
     featured: true,
   },
   {
     id: "reservoir-development-bikaner-district",
-    title: "Reservoir Development — Bikaner District",
+    title: "Reservoir Development, Bikaner District",
     category: "Water Infrastructure",
     location: "Bikaner District",
-    image: projectRoad1,
+    photo: "project-road-1",
     description: "Water conservation and reservoir development structure in Bikaner District.",
     featured: false,
   },
   {
     id: "reservoir-development-rajasthan",
-    title: "Reservoir Development — Rajasthan",
+    title: "Reservoir Development, Rajasthan",
     category: "Water Infrastructure",
     location: "Rajasthan",
-    image: projectRoad2,
+    photo: "project-road-2",
     description: "Reservoir development project constructed in Rajasthan.",
     featured: false,
   },
@@ -83,8 +76,15 @@ export const projects: Project[] = [
     title: "Road Infrastructure",
     category: "Road Construction",
     location: "Bikaner Region",
-    image: projectRoad3,
+    photo: "project-road-3",
     description: "Road construction and infrastructure project in Bikaner Region.",
     featured: true,
   },
 ];
+
+/** A project that is known to exist. Use projects.find for ids from the address bar. */
+export const getProject = (id: string) => {
+  const project = projects.find((p) => p.id === id);
+  if (!project) throw new Error(`Unknown project: ${id}`);
+  return project;
+};

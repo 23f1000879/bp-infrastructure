@@ -1,4 +1,9 @@
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap');
+@font-face {
+  font-family: "Archivo";
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2") format("woff2-variations");
+}
 
 @tailwind base;
 @tailwind components;
@@ -6,127 +11,93 @@
 
 @layer base {
   :root {
-    /* Industrial Precision Color Tokens (Dark First / Architectural Engineering Palette) */
-    --background: 220 25% 10%;
-    --foreground: 0 0% 98%;
-
-    --card: 220 25% 13%;
-    --card-foreground: 0 0% 98%;
-
-    --popover: 220 25% 12%;
-    --popover-foreground: 0 0% 98%;
-
-    --primary: 220 50% 14%;
-    --primary-foreground: 0 0% 98%;
-
-    --secondary: 220 20% 18%;
-    --secondary-foreground: 0 0% 98%;
-
-    --muted: 220 20% 18%;
-    --muted-foreground: 220 15% 65%;
-
-    --accent: 35 95% 52%;
-    --accent-foreground: 220 30% 10%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 220 20% 20%;
-    --input: 220 20% 20%;
-    --ring: 35 95% 52%;
-
+    /* Desert daylight: pale sky, dark ink, one amber accent */
+    --background: 205 45% 97%;
+    --foreground: 213 40% 13%;
+    --card: 0 0% 100%;
+    --card-foreground: 213 40% 13%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 213 40% 13%;
+    --primary: 213 40% 13%;
+    --primary-foreground: 205 45% 97%;
+    --secondary: 207 42% 90%;
+    --secondary-foreground: 213 40% 13%;
+    --muted: 207 42% 90%;
+    --muted-foreground: 213 19% 34%;
+    --accent: 35 95% 55%;
+    --accent-foreground: 213 40% 13%;
+    --destructive: 0 70% 42%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 210 22% 78%;
+    --input: 212 14% 50%;
+    --ring: 213 40% 13%;
     --radius: 0.375rem;
 
-    /* Extended Enterprise Tokens */
-    --navy: 220 50% 14%;
-    --navy-light: 220 40% 22%;
-    --amber: 35 95% 52%;
-    --amber-glow: 38 100% 62%;
-    --slate-dark: 220 25% 10%;
-    --slate-surface: 220 25% 14%;
-    --slate: 220 15% 25%;
+    --ink: 213 40% 13%;
+    --ink-raised: 213 34% 18%;
+    --sky: 207 52% 86%;
+    --amber: 35 95% 55%;
+    --amber-glow: 38 100% 65%;
+  }
 
-    /* Engineering Gradients */
-    --gradient-hero: linear-gradient(135deg, hsl(var(--slate-dark)) 0%, hsl(var(--navy)) 100%);
-    --gradient-accent: linear-gradient(135deg, hsl(var(--amber)) 0%, hsl(var(--amber-glow)) 100%);
-    --gradient-overlay: linear-gradient(to bottom, hsl(var(--slate-dark) / 0.95), hsl(var(--slate-dark) / 0.75));
-
-    /* Structural Elevation Shadows */
-    --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.4);
-    --shadow-glow: 0 0 35px rgba(245, 158, 11, 0.25);
+  html,
+  body {
+    background: hsl(var(--background));
   }
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
   }
 
   body {
-    @apply bg-background text-foreground antialiased selection:bg-amber selection:text-slate-dark;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    @apply text-foreground antialiased selection:bg-amber selection:text-ink;
+    font-family: "Archivo", system-ui, sans-serif;
+    word-spacing: 0.07em;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    font-family: 'Bebas Neue', sans-serif;
-    letter-spacing: 0.03em;
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[84rem] px-5 sm:px-8 lg:px-12;
+  }
+
+  .title-page {
+    @apply font-bold leading-[0.98] tracking-[-0.035em] text-[clamp(2rem,10.6vw,2.75rem)] sm:text-[clamp(2.75rem,6.4vw,5.5rem)];
+  }
+
+  .title-section {
+    @apply font-bold leading-[1.02] tracking-[-0.03em] text-[clamp(2.125rem,4.4vw,3.75rem)];
+  }
+
+  .title-item {
+    @apply font-semibold leading-tight tracking-[-0.015em] text-xl lg:text-2xl;
+  }
+
+  .text-link {
+    @apply inline-flex items-center gap-2 min-h-11 font-semibold underline decoration-amber decoration-2 underline-offset-[6px] transition-[text-decoration-thickness] hover:decoration-4;
   }
 }
 
 @layer utilities {
-  .font-display {
-    font-family: 'Bebas Neue', sans-serif;
-  }
-
-  .font-body {
-    font-family: 'Inter', sans-serif;
-  }
-
-  .text-gradient {
-    @apply bg-clip-text text-transparent;
-    background-image: var(--gradient-accent);
-  }
-
-  .bg-hero-gradient {
-    background: var(--gradient-hero);
-  }
-
-  .bg-accent-gradient {
-    background: var(--gradient-accent);
-  }
-
-  .shadow-card {
-    box-shadow: var(--shadow-card);
-  }
-
-  .shadow-glow {
-    box-shadow: var(--shadow-glow);
-  }
-
-  .animate-fade-up {
-    animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  }
-
-  .animate-fade-in {
-    animation: fadeIn 0.5s ease-out forwards;
+  .animate-rise {
+    animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 }
 
-@keyframes fadeUp {
+@keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
+    transform: translateY(16px);
   }
 }
 

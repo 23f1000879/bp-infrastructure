@@ -48,17 +48,14 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
-        navy: {
-          DEFAULT: "hsl(var(--navy))",
-          light: "hsl(var(--navy-light))",
+        ink: {
+          DEFAULT: "hsl(var(--ink))",
+          raised: "hsl(var(--ink-raised))",
         },
+        sky: "hsl(var(--sky))",
         amber: {
           DEFAULT: "hsl(var(--amber))",
           glow: "hsl(var(--amber-glow))",
-        },
-        slate: {
-          dark: "hsl(var(--slate-dark))",
-          DEFAULT: "hsl(var(--slate))",
         },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
@@ -70,10 +67,6 @@ export default {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
-      },
-      fontFamily: {
-        display: ['"Bebas Neue"', 'sans-serif'],
-        body: ['Inter', 'sans-serif'],
       },
       borderRadius: {
         lg: "var(--radius)",
