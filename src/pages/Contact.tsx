@@ -15,7 +15,7 @@ const Contact = () => {
       title: "Contact | B P Infrastructure",
       description:
         "Discuss a reservoir, road or civil works project with B P Infrastructure. Call, WhatsApp or visit the office in Nokha, Bikaner, Rajasthan.",
-      canonicalUrl: "https://bpinfrastructure.com/contact",
+      canonicalUrl: "https://www.bpinfrastructure.in/contact",
       ogImage: "/og-image.jpg",
     });
   }, []);

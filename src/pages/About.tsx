@@ -20,7 +20,7 @@ const About = () => {
       title: "About | B P Infrastructure",
       description:
         "B P Infrastructure is an ISO 9001:2015 certified civil contractor from Nokha, Bikaner, building reservoirs and roads in Rajasthan since 2019.",
-      canonicalUrl: "https://bpinfrastructure.com/about",
+      canonicalUrl: "https://www.bpinfrastructure.in/about",
       ogImage: "/og-image.jpg",
     });
   }, []);

@@ -20,7 +20,7 @@ const Capabilities = () => {
       title: "Services | B P Infrastructure",
       description:
         "Water reservoir construction, road construction, project management, infrastructure development and renovation across Rajasthan.",
-      canonicalUrl: "https://bpinfrastructure.com/capabilities",
+      canonicalUrl: "https://www.bpinfrastructure.in/capabilities",
       ogImage: "/og-image.jpg",
     });
   }, []);

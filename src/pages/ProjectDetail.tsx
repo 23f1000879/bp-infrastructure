@@ -20,7 +20,7 @@ const ProjectDetail = () => {
     updatePageSEO({
       title: `${fullTitle} | B P Infrastructure`,
       description: project.description ?? `${project.title} in ${project.location} by B P Infrastructure.`,
-      canonicalUrl: `https://bpinfrastructure.com/projects/${project.id}`,
+      canonicalUrl: `https://www.bpinfrastructure.in/projects/${project.id}`,
       ogImage: photoUrl(project.photo, 800),
     });
   }, [project, fullTitle]);

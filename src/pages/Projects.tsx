@@ -20,7 +20,7 @@ const Projects = () => {
       title: "Projects | B P Infrastructure",
       description:
         "Water reservoir and road construction projects by B P Infrastructure in Bikaner District and across Rajasthan.",
-      canonicalUrl: "https://bpinfrastructure.com/projects",
+      canonicalUrl: "https://www.bpinfrastructure.in/projects",
       ogImage: "/og-image.jpg",
     });
   }, []);

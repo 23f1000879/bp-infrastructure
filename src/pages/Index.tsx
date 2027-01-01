@@ -29,7 +29,7 @@ const Index = () => {
       title: "B P Infrastructure | Reservoir & Road Construction in Rajasthan",
       description:
         "B P Infrastructure builds water reservoirs, roads and civil works across Rajasthan. Based in Nokha, Bikaner. 30+ projects completed since 2019.",
-      canonicalUrl: "https://bpinfrastructure.com/",
+      canonicalUrl: "https://www.bpinfrastructure.in/",
       ogImage: "/og-image.jpg",
     });
     if (window.location.hash === "#enquiry") enquiryRef.current?.scrollIntoView();
