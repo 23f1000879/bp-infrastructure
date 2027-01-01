@@ -1,133 +1,133 @@
-import { useState } from "react";
-import { Menu, X, Phone } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Menu, Phone, X } from "lucide-react";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/config/site";
-import { Link, NavLink } from "react-router-dom";
+
+const links = [
+  { name: "Projects", path: "/projects" },
+  { name: "Services", path: "/capabilities" },
+  { name: "About", path: "/about" },
+  { name: "Contact", path: "/contact" },
+];
 
 const Header = () => {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { pathname } = useLocation();
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
-  const navLinks = [
-    { name: "Home", path: "/" },
-    { name: "Capabilities", path: "/capabilities" },
-    { name: "Projects", path: "/projects" },
-    { name: "About", path: "/about" },
-    { name: "Contact", path: "/contact" },
-  ];
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 16);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => setOpen(false), [pathname]);
+
+  useEffect(() => {
+    if (!open) return;
+    const close = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const onWide = () => desktop.matches && setOpen(false);
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", close);
+    desktop.addEventListener("change", onWide);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", close);
+      desktop.removeEventListener("change", onWide);
+    };
+  }, [open]);
+
+  const enquire = (
+    <Button asChild variant="hero" size="lg" className="px-6">
+      {pathname === "/" ? (
+        <a href="#enquiry" onClick={() => setOpen(false)}>
+          Discuss your project
+        </a>
+      ) : (
+        <Link to="/contact">Discuss your project</Link>
+      )}
+    </Button>
+  );
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-slate-dark/95 backdrop-blur-md border-b border-border/40">
-      <div className="container mx-auto px-4 lg:px-8">
-        <div className="flex items-center justify-between h-20">
-          {/* Logo */}
-          <Link
-            to="/"
-            className="flex items-center gap-3 group focus:outline-none focus:ring-2 focus:ring-amber rounded-sm p-1"
-          >
-            <div className="w-10 h-10 bg-amber flex items-center justify-center rounded-sm transition-transform group-hover:scale-105">
-              <span className="font-display text-2xl text-slate-dark font-bold">BP</span>
-            </div>
-            <div className="flex flex-col">
-              <span className="font-display text-2xl text-foreground tracking-wider leading-none">
-                B P INFRASTRUCTURE
-              </span>
-              <span className="text-xs text-muted-foreground font-medium tracking-widest uppercase mt-0.5">
-                Civil Engineering & Construction
-              </span>
-            </div>
-          </Link>
+    <header
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${
+        scrolled || open ? "bg-background border-border" : `border-transparent ${pathname === "/" ? "" : "bg-background"}`
+      }`}
+    >
+      <div className="wrap flex h-[4.5rem] items-center justify-between gap-6">
+        <Link to="/" className="flex items-center gap-3 rounded-sm" aria-label="B P Infrastructure, home">
+          <span className="grid h-10 w-10 place-items-center rounded-md bg-ink text-base font-extrabold tracking-tight text-amber">
+            BP
+          </span>
+          <span className="text-lg font-bold tracking-[-0.02em]">B P Infrastructure</span>
+        </Link>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-8" aria-label="Main Navigation">
-            {navLinks.map((link) => (
+        <nav className="hidden lg:flex items-center gap-8" aria-label="Main">
+          {links.map((link) => (
+            <NavLink
+              key={link.path}
+              to={link.path}
+              className={({ isActive }) =>
+                `py-2 font-medium underline-offset-8 decoration-2 decoration-amber hover:underline ${isActive ? "underline" : ""}`
+              }
+            >
+              {link.name}
+            </NavLink>
+          ))}
+        </nav>
+
+        <div className="hidden lg:flex items-center gap-6">
+          <a href={`tel:${siteConfig.phoneRaw}`} className="hidden xl:flex items-center gap-2 font-medium hover:underline underline-offset-8">
+            <Phone className="h-4 w-4" aria-hidden="true" />
+            {siteConfig.phone}
+          </a>
+          {enquire}
+        </div>
+
+        <button
+          type="button"
+          className="lg:hidden grid h-11 w-11 -mr-2 place-items-center rounded-md"
+          onClick={() => setOpen(!open)}
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+        >
+          {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+        </button>
+      </div>
+
+      {open && (
+        <div id="mobile-menu" className="lg:hidden h-[calc(100dvh-4.5rem)] overflow-y-auto bg-background">
+          <nav className="wrap flex flex-col pb-10" aria-label="Main">
+            {links.map((link) => (
               <NavLink
-                key={link.name}
+                key={link.path}
                 to={link.path}
                 className={({ isActive }) =>
-                  `transition-colors font-medium tracking-wide text-sm focus:outline-none focus:text-amber ${
-                    isActive
-                      ? "text-amber font-semibold"
-                      : "text-foreground/80 hover:text-amber"
+                  `border-b border-border py-5 text-3xl font-bold tracking-[-0.03em] ${
+                    isActive ? "underline decoration-amber decoration-4 underline-offset-8" : ""
                   }`
                 }
               >
                 {link.name}
               </NavLink>
             ))}
-          </nav>
-
-          {/* CTA & Phone */}
-          <div className="hidden lg:flex items-center gap-6">
-            <a
-              href={`tel:${siteConfig.phoneRaw}`}
-              className="flex items-center gap-2 text-foreground/90 hover:text-amber transition-colors text-sm font-semibold"
-            >
-              <Phone className="w-4 h-4 text-amber" />
-              <span>{siteConfig.phone}</span>
-            </a>
-            <Button
-              asChild
-              variant="hero"
-              size="default"
-              className="font-medium tracking-wide text-sm uppercase px-6"
-            >
-              <Link to="/contact">Contact Us</Link>
-            </Button>
-          </div>
-
-          {/* Mobile Menu Toggle Button */}
-          <button
-            className="lg:hidden text-foreground p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-amber"
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            aria-label="Toggle Navigation Menu"
-            aria-expanded={isMenuOpen}
-          >
-            {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
-        </div>
-
-        {/* Mobile Menu */}
-        {isMenuOpen && (
-          <div className="lg:hidden py-6 border-t border-border/40 animate-fade-in bg-slate-dark">
-            <nav className="flex flex-col gap-4" aria-label="Mobile Navigation">
-              {navLinks.map((link) => (
-                <NavLink
-                  key={link.name}
-                  to={link.path}
-                  className={({ isActive }) =>
-                    `transition-colors font-medium text-base py-2 px-2 rounded-md ${
-                      isActive
-                        ? "text-amber font-semibold bg-amber/10"
-                        : "text-foreground/90 hover:text-amber"
-                    }`
-                  }
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  {link.name}
-                </NavLink>
-              ))}
-              <div className="pt-4 border-t border-border/40 flex flex-col gap-4">
-                <a
-                  href={`tel:${siteConfig.phoneRaw}`}
-                  className="flex items-center gap-2 text-amber font-semibold px-2"
-                >
-                  <Phone className="w-4 h-4" />
-                  <span>{siteConfig.phone}</span>
+            <div className="mt-8 grid gap-3">
+              {enquire}
+              <Button asChild variant="heroOutline" size="lg">
+                <a href={`tel:${siteConfig.phoneRaw}`}>
+                  <Phone aria-hidden="true" />
+                  {siteConfig.phone}
                 </a>
-                <Button
-                  asChild
-                  variant="hero"
-                  size="lg"
-                  className="w-full text-center font-medium uppercase"
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  <Link to="/contact">Contact Us</Link>
-                </Button>
-              </div>
-            </nav>
-          </div>
-        )}
-      </div>
+              </Button>
+            </div>
+          </nav>
+        </div>
+      )}
     </header>
   );
 };
