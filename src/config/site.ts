@@ -8,6 +8,8 @@ export interface SiteConfig {
   whatsapp: string;
   whatsappRaw: string;
   email: string;
+  /** Web3Forms access key. It is safe to publish: it can only send to the inbox it was made for. */
+  web3formsKey: string;
   address: {
     street: string;
     city: string;
@@ -47,6 +49,7 @@ export const siteConfig: SiteConfig = {
   whatsapp: "+91 9414195422",
   whatsappRaw: "+919414195422",
   email: "rameshwarlal5422@gmail.com",
+  web3formsKey: "64dde813-e45d-4f3c-84ec-795ee6b8c1cd",
   address: {
     street: "Near thakurji ka mandir, Village Desalsar Bhatiyan",
     city: "Nokha",

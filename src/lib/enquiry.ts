@@ -30,3 +30,23 @@ export const formatEnquiry = ({ name, phone, type, location, details }: Enquiry)
 
 export const emailUrl = (message: string) =>
   `mailto:${siteConfig.email}?subject=${encodeURIComponent("Project enquiry")}&body=${encodeURIComponent(message)}`;
+
+/** Without a key the form falls back to opening the visitor's email app. */
+export const canEmailDirectly = () => siteConfig.web3formsKey !== "";
+
+/** Emails the enquiry to the office. Rejects unless the service confirms it was sent. */
+export const emailEnquiry = async (enquiry: Enquiry, botcheck: boolean) => {
+  const response = await fetch("https://api.web3forms.com/submit", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({
+      access_key: siteConfig.web3formsKey,
+      subject: `Project enquiry from ${enquiry.name.trim()}`,
+      message: formatEnquiry(enquiry),
+      botcheck,
+    }),
+    signal: AbortSignal.timeout(20000),
+  });
+  const result = await response.json();
+  if (!response.ok || result.success !== true) throw new Error(result.message ?? "Enquiry was not sent");
+};

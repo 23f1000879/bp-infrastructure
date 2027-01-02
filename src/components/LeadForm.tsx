@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { CheckCircle2, Mail, MessageSquare } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { enquiryTypes } from "@/data/services";
-import { emailUrl, formatEnquiry, whatsappUrl, type Enquiry } from "@/lib/enquiry";
+import { siteConfig } from "@/config/site";
+import { canEmailDirectly, emailEnquiry, emailUrl, formatEnquiry, whatsappUrl, type Enquiry } from "@/lib/enquiry";
 
 interface LeadFormProps {
   type: string;
@@ -25,23 +26,25 @@ const inputClass =
 const labelClass = "block mb-2 text-sm font-semibold text-white";
 
 /**
- * There is no server behind this site, so the form hands the enquiry to
- * WhatsApp or email, and never claims it was delivered.
+ * Email is sent from the page itself. WhatsApp can only be opened with the
+ * message filled in, so that path never claims the enquiry was delivered.
  */
 const LeadForm = ({ type, onTypeChange }: LeadFormProps) => {
   const [values, setValues] = useState({ name: "", phone: "", location: "", details: "" });
   const [errors, setErrors] = useState<Errors>({});
   const [handedTo, setHandedTo] = useState<"whatsapp" | "email" | null>(null);
+  const [emailStatus, setEmailStatus] = useState<"idle" | "sending" | "sent" | "failed">("idle");
   const formRef = useRef<HTMLFormElement>(null);
 
   const nextStepRef = useRef<HTMLHeadingElement>(null);
 
   // The form is replaced by the next step, so move focus there with it.
   useEffect(() => {
-    if (handedTo) nextStepRef.current?.focus();
-  }, [handedTo]);
+    if (handedTo || emailStatus === "sent") nextStepRef.current?.focus();
+  }, [handedTo, emailStatus]);
 
-  const message = formatEnquiry({ ...values, type } as Enquiry);
+  const enquiry: Enquiry = { ...values, type };
+  const message = formatEnquiry(enquiry);
 
   const setValue = (field: keyof typeof values, value: string) => {
     setValues((current) => ({ ...current, [field]: value }));
@@ -55,7 +58,8 @@ const LeadForm = ({ type, onTypeChange }: LeadFormProps) => {
     if (values[field]) setErrors((current) => ({ ...current, [field]: validate[field](values[field]) }));
   };
 
-  const send = (channel: "whatsapp" | "email") => {
+  const send = async (channel: "whatsapp" | "email") => {
+    if (emailStatus === "sending") return;
     const next: Errors = { name: validate.name(values.name), phone: validate.phone(values.phone) };
     setErrors(next);
     const firstInvalid = next.name ? "name" : next.phone ? "phone" : null;
@@ -63,10 +67,44 @@ const LeadForm = ({ type, onTypeChange }: LeadFormProps) => {
       formRef.current?.querySelector<HTMLInputElement>(`[name="${firstInvalid}"]`)?.focus();
       return;
     }
+    if (channel === "email" && canEmailDirectly()) {
+      setEmailStatus("sending");
+      try {
+        const trap = formRef.current?.querySelector<HTMLInputElement>('[name="botcheck"]');
+        await emailEnquiry(enquiry, trap?.checked ?? false);
+        setEmailStatus("sent");
+      } catch {
+        setEmailStatus("failed");
+      }
+      return;
+    }
+    setEmailStatus("idle");
     if (channel === "whatsapp") window.open(whatsappUrl(message), "_blank", "noopener,noreferrer");
     else window.location.href = emailUrl(message);
     setHandedTo(channel);
   };
+
+  if (emailStatus === "sent") {
+    return (
+      <div className="py-6">
+        <CheckCircle2 className="w-10 h-10 text-amber mb-4" aria-hidden="true" />
+        <h3 ref={nextStepRef} tabIndex={-1} className="text-3xl font-bold tracking-tight text-white mb-3 focus:outline-none">Enquiry sent</h3>
+        <p className="text-slate-300 leading-relaxed mb-6">
+          Thank you, {values.name.trim()}. We have your enquiry and will call you on {values.phone.trim()}.
+        </p>
+        <button
+          type="button"
+          onClick={() => {
+            setValues({ name: "", phone: "", location: "", details: "" });
+            setEmailStatus("idle");
+          }}
+          className="min-h-11 text-slate-300 underline underline-offset-4 hover:text-white"
+        >
+          Send another enquiry
+        </button>
+      </div>
+    );
+  }
 
   if (handedTo) {
     const app = handedTo === "whatsapp" ? "WhatsApp" : "your email app";
@@ -207,6 +245,21 @@ const LeadForm = ({ type, onTypeChange }: LeadFormProps) => {
         />
       </div>
 
+      {/* Hidden from people; only spam bots tick it. */}
+      <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+
+      <div role="alert">
+        {emailStatus === "failed" && (
+          <p className="rounded-md border border-red-400 p-4 text-white leading-relaxed">
+            Your enquiry was not sent. Check your connection and try again, send it on WhatsApp, or call{" "}
+            <a href={`tel:${siteConfig.phoneRaw}`} className="underline underline-offset-4">
+              {siteConfig.phone}
+            </a>
+            .
+          </p>
+        )}
+      </div>
+
       <div className="flex flex-col sm:flex-row gap-3">
         <Button type="submit" variant="hero" size="lg" className="sm:flex-1">
           <MessageSquare aria-hidden="true" />
@@ -216,11 +269,12 @@ const LeadForm = ({ type, onTypeChange }: LeadFormProps) => {
           type="button"
           size="lg"
           onClick={() => send("email")}
+          aria-disabled={emailStatus === "sending"}
           variant="heroOutline"
           className="border-slate-400 text-white hover:bg-white/10"
         >
           <Mail aria-hidden="true" />
-          Send by email
+          {emailStatus === "sending" ? "Sending…" : "Send by email"}
         </Button>
       </div>
     </form>

@@ -8,7 +8,7 @@ Website for B P Infrastructure, a reservoir and road contractor based in Nokha, 
 
 - A scroll story on the homepage that builds a reservoir and road in live 3D
 - Projects, services, about and contact pages
-- An enquiry form that opens WhatsApp or email with the details filled in
+- An enquiry form that sends by email from the page, or opens WhatsApp with the details filled in
 
 Phones get a lighter 3D scene. Weak phones and slow connections get still pictures instead.
 
